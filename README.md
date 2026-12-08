@@ -18,10 +18,10 @@
 
 ## 一次架好
 
-需要 Node.js 22.13 以上、一個 Cloudflare 帳號、OpenAI 與 Anthropic 的 API 金鑰。
+需要 Node.js 22.13 以上、一個 Cloudflare 帳號、OpenAI 與 Anthropic 的 API 金鑰。也可以在 GitHub 按 **Use this template** 複製成你自己的 repo，再 clone 你那一份。
 
 ```sh
-git clone <這個 repo 的網址> tabi-honyaku
+git clone https://github.com/u907042/tabi-honyaku-share.git tabi-honyaku
 cd tabi-honyaku
 scripts/setup.sh
 ```
@@ -58,3 +58,7 @@ npm run dev             # http://localhost:8787
 - 翻譯用語、滑雪與旅行詞彙表：`worker/claude.ts` 的 `BASE_SYSTEM`。
 - 語音辨識提示詞：`worker/realtime.ts` 的 `RT_KEYWORDS`。
 - 使用的 Claude 模型：`worker/claude.ts` 的 `MODELS`。
+
+## 授權
+
+MIT，見 [LICENSE](LICENSE)。opencc-js 字典檔的授權在 `public/vendor/opencc/`。
