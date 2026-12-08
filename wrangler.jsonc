@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tabi-honyaku",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // ACCESS_AUD：你的 Cloudflare Access 應用程式的 AUD（不是密鑰）。空白時所有 /api/* 一律拒絕。
+  // ACCESS_TEAM_DOMAIN：Cloudflare Zero Trust 的 team 網址（不是密鑰）。空白或格式不對時所有 /api/* 一律拒絕。
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  }
+}

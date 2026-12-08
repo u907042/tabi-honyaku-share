@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>旅遊翻譯</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="旅遊翻譯">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <p id="login-banner" class="banner" hidden>登入已過期，<a href="/?relogin=1">點這裡重新登入</a></p>
+
+  <main>
+    <section id="view-talk" hidden>
+      <details class="log"><summary>連線紀錄</summary><pre id="talk-log"></pre></details>
+      <p id="talk-error" class="error" hidden></p>
+      <div id="talk-list"></div>
+      <div class="talk-dock">
+        <div class="talk-bar">
+          <button id="talk-clear" class="ghost small">清除對話</button>
+        </div>
+        <div class="talk-buttons">
+          <button data-dir="zh2ja" class="talk mine">我說<span>中文</span></button>
+          <button id="talk-stop" class="talk stop" disabled>停止<span>說完按這裡</span></button>
+          <button data-dir="ja2zh" class="talk theirs">對方說<span>日文</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-photo" hidden>
+      <button id="photo-take" class="primary">📷 拍照翻譯</button>
+      <input id="photo-note" type="text" placeholder="補充（可不填），例如：我對蝦過敏" autocomplete="off">
+      <img id="photo-preview" alt="" hidden>
+      <pre id="photo-out" class="out-box"></pre>
+      <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <section id="view-text" hidden>
+      <textarea id="text-in" rows="4" placeholder="輸入中文或日文"></textarea>
+      <div class="row">
+        <button id="text-go" class="primary">翻譯</button>
+        <button id="text-clear" class="ghost">清除</button>
+      </div>
+      <pre id="text-out" class="out-box"></pre>
+      <button id="text-show" class="primary" hidden>🔎 大字給對方看</button>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-view="talk">🗣️<span>對話</span></button>
+    <button data-view="photo">📷<span>拍照</span></button>
+    <button data-view="text">⌨️<span>文字</span></button>
+  </nav>
+
+  <dialog id="show">
+    <p id="show-text" lang="ja"></p>
+    <div class="row">
+      <button id="show-flip" class="ghost">↻ 轉向</button>
+      <button id="show-close" class="primary">關閉</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

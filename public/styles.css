@@ -1,0 +1,85 @@
+:root {
+  --bg: #f3f5f9;
+  --card: #fff;
+  --text: #121826;
+  --muted: #5b6475;
+  --line: #dde2ea;
+  --mine: #1d4ed8;
+  --theirs: #b45309;
+  --bad: #b91c1c;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #9aa4b2; --line: #2a313c; --mine: #60a5fa; --theirs: #fbbf24; --bad: #fca5a5; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.5 -apple-system, "PingFang TC", "Hiragino Sans", system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 0 calc(var(--tabs-h) + 12px + env(safe-area-inset-bottom));
+}
+main { padding: 12px; max-width: 720px; margin: 0 auto; }
+section { display: flex; flex-direction: column; gap: 12px; }
+button { font: inherit; border: 0; border-radius: var(--radius); cursor: pointer; color: inherit; }
+button:disabled { opacity: .5; }
+.primary { background: var(--mine); color: #fff; padding: 14px; font-weight: 600; }
+.ghost { background: transparent; border: 1px solid var(--line); padding: 10px 14px; }
+.small { padding: 6px 10px; font-size: 14px; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+input[type="text"], textarea { font: inherit; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: inherit; }
+.banner { margin: 0; padding: 10px 14px; background: #fde68a; color: #422006; }
+.error { color: var(--bad); margin: 0; }
+.hint { color: var(--muted); }
+
+/* 說話按鈕固定在下方分頁列正上方，拇指好按；對話由上往下排，最新一段貼著按鈕。 */
+:root { --tabs-h: 60px; --dock-h: 150px; }
+body.talk-mode main { padding-bottom: calc(var(--dock-h) + 12px); }
+.talk-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 10px; background: var(--bg); border-top: 1px solid var(--line); }
+.talk-dock > * { width: 100%; max-width: 696px; margin: 0 auto; }
+/* 我說・停止・對方說 三顆並排；停止在中間，兩手拇指都按得到。 */
+.talk-buttons { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 8px; }
+.talk { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 18px 6px; font-size: 22px; font-weight: 700; color: #fff; }
+.talk span { font-size: 13px; font-weight: 500; opacity: .85; }
+.talk.stop { background: #374151; }
+.talk.stop:not(:disabled) { background: #dc2626; }
+.talk.mine { background: var(--mine); }
+.talk.theirs { background: var(--theirs); }
+.talk.live { outline: 4px solid #ef4444; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { outline-color: transparent; } }
+.talk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; color: var(--muted); }
+.talk-dock .talk-bar { justify-content: center; }
+.talk-bar label, .talk-bar button { white-space: nowrap; flex-shrink: 0; }
+#talk-list { display: flex; flex-direction: column; gap: 10px; }
+
+.seg { background: var(--card); border-radius: var(--radius); padding: 10px 14px; border-left: 5px solid var(--mine); }
+.seg.theirs { border-left-color: var(--theirs); }
+.seg header { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.seg em { font-style: normal; }
+.seg p { margin: 4px 0; }
+.seg .src { color: var(--muted); font-size: 15px; }
+/* 對方說的日文原文也倒過來，讓坐對面的人確認辨識的就是他說的話。 */
+.seg .src.their { color: var(--text); font-size: 18px; }
+.seg .out { font-size: 20px; font-weight: 600; }
+.seg .out.big { font-size: 26px; }
+.seg .wait { color: var(--muted); font-size: 14px; }
+/* 給對方看的日文倒過來，坐對面的人不用把手機轉過去。 */
+.seg .flip { transform: rotate(180deg); } /* 對方看到的是旋轉前的排版：預設靠左，對方讀起來就是靠左 */
+.seg button { margin-top: 6px; }
+
+.out-box { white-space: pre-wrap; word-break: break-word; background: var(--card); border-radius: var(--radius); padding: 12px 14px; margin: 0; font: inherit; min-height: 2em; }
+.out-box:empty { display: none; }
+#photo-preview { max-width: 100%; max-height: 40vh; object-fit: contain; border-radius: var(--radius); }
+.log pre { white-space: pre-wrap; font-size: 12px; color: var(--muted); }
+
+.tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 6; display: flex; height: calc(var(--tabs-h) + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border-radius: 0; background: none; font-size: 22px; color: var(--muted); }
+.tabs button span { font-size: 12px; line-height: 1.2; }
+.tabs button.active { color: var(--mine); }
+
+#show { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 24px; background: #fff; color: #000; }
+#show[open] { display: flex; flex-direction: column; justify-content: space-between; }
+#show-text { font-size: clamp(32px, 9vw, 64px); font-weight: 700; line-height: 1.35; margin: auto 0; }
+#show.flipped #show-text { transform: rotate(180deg); }

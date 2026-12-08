@@ -1,0 +1,15 @@
+{
+  "name": "旅遊翻譯",
+  "short_name": "旅遊翻譯",
+  "description": "在日本旅行時，用即時口譯、拍照或輸入文字在日文與繁體中文之間翻譯。",
+  "lang": "zh-Hant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
